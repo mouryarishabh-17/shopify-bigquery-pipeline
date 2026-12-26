@@ -25,6 +25,25 @@ SELECT
 FROM `{project}.{model}.fct_order_lines`
 GROUP BY 1, 2;
 
+-- One wide, line-item-grain view that feeds every dashboard chart (so one date filter drives all).
+-- Looker Studio metrics on top of it:
+--   Revenue = SUM(line_total) | Orders = COUNT_DISTINCT(order_id) | AOV = Revenue / Orders
+--   Repeat-purchase rate = COUNT_DISTINCT(IF repeat customer) / COUNT_DISTINCT(customer_id)
+CREATE OR REPLACE VIEW `{project}.{model}.dash_order_lines` AS
+SELECT
+  l.order_id,
+  l.order_date,
+  l.customer_id,
+  l.customer_type,
+  l.product_title,
+  l.product_type,
+  l.quantity,
+  l.line_total,
+  c.is_repeat_customer,
+  IF(c.is_repeat_customer, l.customer_id, NULL) AS repeat_customer_id
+FROM `{project}.{model}.fct_order_lines` l
+LEFT JOIN `{project}.{model}.dim_customers` c USING (customer_id);
+
 -- Headline KPIs (single row).
 CREATE OR REPLACE VIEW `{project}.{model}.mart_kpis` AS
 WITH c AS (

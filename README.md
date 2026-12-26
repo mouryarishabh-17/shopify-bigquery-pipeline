@@ -57,7 +57,21 @@ Re-running the same day is safe: the second run reports 0 new / 0 updated.
 
 ## Dashboard
 
-Looker Studio on top of `shopify_model` marts: revenue over time, AOV, top products, new vs returning customers, repeat-purchase rate. Link and PDF are in the submission email / `dashboard/`.
+**Live dashboard (Looker Studio / Data Studio):** https://datastudio.google.com/reporting/f6227eb2-3649-4c7d-b6f4-0b7017f33617
+
+Built on one BigQuery view, `shopify_model.dash_order_lines` (line-item grain), so a single date-range control filters every chart:
+
+| Tile / chart | Definition |
+|---|---|
+| Revenue | `SUM(line_total)` |
+| Orders | `COUNT_DISTINCT(order_id)` |
+| AOV | Revenue / Orders |
+| Repeat purchase rate | `COUNT_DISTINCT(repeat_customer_id) / COUNT_DISTINCT(customer_id)`: share of buying customers with ≥2 orders |
+| Revenue over time | daily revenue by order date |
+| Top 10 products | revenue by product |
+| New vs returning | share of orders from a customer's first order (New) vs later orders (Returning), plus orders per ISO week split the same way |
+
+A PDF export is in `dashboard/`. Data freshness is set to 1 hour, so the daily load shows up the same day.
 
 ## Running it
 
