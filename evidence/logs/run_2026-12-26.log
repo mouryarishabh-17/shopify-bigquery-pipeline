@@ -1,0 +1,23 @@
+2026-12-26 19:42:19,815 INFO [run_daily] === pipeline run 2026-12-26 ===
+2026-12-26 19:42:29,057 INFO [seed] order creation throttled by Shopify; waiting 65s
+2026-12-26 19:43:43,321 INFO [seed] order creation throttled by Shopify; waiting 65s
+2026-12-26 19:44:50,791 INFO [daily_orders] daily activity: {'new_orders': ['#1101', '#1102', '#1103', '#1104', '#1105', '#1106'], 'new_customers': 1, 'updated_orders': 2}
+2026-12-26 19:44:54,018 INFO [api_pull] api pull -> D:\Projects\shopify-bigquery-pipeline\data\raw\2026-12-26\api {'orders': 106, 'order_line_items': 156, 'customers': 31, 'products': 20}
+2026-12-26 19:45:03,022 INFO [export] export saved -> D:\Projects\shopify-bigquery-pipeline\data\raw\2026-12-26\export\orders_export.csv
+2026-12-26 19:45:13,537 INFO [load_bq] orders: {'run_date': '2026-12-26', 'run_ts_utc': '2026-12-26T14:15:13+00:00', 'table_name': 'orders', 'source_file': 'data/raw/2026-12-26/api/orders.csv', 'rows_in_file': 106, 'new_rows': 106, 'updated_rows': 0, 'skipped_unchanged': 0, 'skipped_in_file_dupes': 0, 'target_rows_after': 106, 'target_distinct_keys': 106, 'duplicate_keys': 0}
+2026-12-26 19:45:21,887 INFO [load_bq] order_line_items: {'run_date': '2026-12-26', 'run_ts_utc': '2026-12-26T14:15:21+00:00', 'table_name': 'order_line_items', 'source_file': 'data/raw/2026-12-26/api/order_line_items.csv', 'rows_in_file': 156, 'new_rows': 156, 'updated_rows': 0, 'skipped_unchanged': 0, 'skipped_in_file_dupes': 0, 'target_rows_after': 156, 'target_distinct_keys': 156, 'duplicate_keys': 0}
+2026-12-26 19:45:29,010 INFO [load_bq] customers: {'run_date': '2026-12-26', 'run_ts_utc': '2026-12-26T14:15:29+00:00', 'table_name': 'customers', 'source_file': 'data/raw/2026-12-26/api/customers.csv', 'rows_in_file': 31, 'new_rows': 31, 'updated_rows': 0, 'skipped_unchanged': 0, 'skipped_in_file_dupes': 0, 'target_rows_after': 31, 'target_distinct_keys': 31, 'duplicate_keys': 0}
+2026-12-26 19:45:36,822 INFO [load_bq] products: {'run_date': '2026-12-26', 'run_ts_utc': '2026-12-26T14:15:36+00:00', 'table_name': 'products', 'source_file': 'data/raw/2026-12-26/api/products.csv', 'rows_in_file': 20, 'new_rows': 20, 'updated_rows': 0, 'skipped_unchanged': 0, 'skipped_in_file_dupes': 0, 'target_rows_after': 20, 'target_distinct_keys': 20, 'duplicate_keys': 0}
+2026-12-26 19:45:44,440 INFO [load_bq] export_orders: {'run_date': '2026-12-26', 'run_ts_utc': '2026-12-26T14:15:44+00:00', 'table_name': 'export_orders', 'source_file': 'data/raw/2026-12-26/export/orders_export.csv', 'rows_in_file': 72, 'new_rows': 72, 'updated_rows': 0, 'skipped_unchanged': 0, 'skipped_in_file_dupes': 0, 'target_rows_after': 72, 'target_distinct_keys': 72, 'duplicate_keys': 0}
+2026-12-26 19:45:54,458 INFO [models] built 01_staging.sql
+2026-12-26 19:46:00,837 INFO [models] built 02_model.sql
+2026-12-26 19:46:05,737 INFO [models] built 03_marts.sql
+2026-12-26 19:46:09,536 INFO [checks] 
+  run_date        table_name  row_count  distinct_keys  duplicate_keys
+2026-12-26            orders        106            106               0
+2026-12-26  order_line_items        156            156               0
+2026-12-26         customers         31             31               0
+2026-12-26          products         20             20               0
+2026-12-26     export_orders         72             72               0
+2026-12-26 orphan_line_items          0           <NA>            <NA>
+2026-12-26 19:46:09,536 INFO [run_daily] === finished 2026-12-26; failed steps: none ===

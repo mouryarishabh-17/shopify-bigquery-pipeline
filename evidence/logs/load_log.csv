@@ -1,0 +1,11 @@
+run_date,run_ts_utc,table_name,source_file,rows_in_file,new_rows,updated_rows,skipped_unchanged,skipped_in_file_dupes,target_rows_after,target_distinct_keys,duplicate_keys
+2026-12-26,2026-12-26T14:15:13+00:00,orders,data/raw/2026-12-26/api/orders.csv,106,106,0,0,0,106,106,0
+2026-12-26,2026-12-26T14:15:21+00:00,order_line_items,data/raw/2026-12-26/api/order_line_items.csv,156,156,0,0,0,156,156,0
+2026-12-26,2026-12-26T14:15:29+00:00,customers,data/raw/2026-12-26/api/customers.csv,31,31,0,0,0,31,31,0
+2026-12-26,2026-12-26T14:15:36+00:00,products,data/raw/2026-12-26/api/products.csv,20,20,0,0,0,20,20,0
+2026-12-26,2026-12-26T14:15:44+00:00,export_orders,data/raw/2026-12-26/export/orders_export.csv,72,72,0,0,0,72,72,0
+2026-12-26,2026-12-26T14:16:32+00:00,orders,data/raw/2026-12-26/api/orders.csv,106,0,0,106,0,106,106,0
+2026-12-26,2026-12-26T14:16:44+00:00,order_line_items,data/raw/2026-12-26/api/order_line_items.csv,156,0,0,156,0,156,156,0
+2026-12-26,2026-12-26T14:16:55+00:00,customers,data/raw/2026-12-26/api/customers.csv,31,0,0,31,0,31,31,0
+2026-12-26,2026-12-26T14:17:05+00:00,products,data/raw/2026-12-26/api/products.csv,20,0,0,20,0,20,20,0
+2026-12-26,2026-12-26T14:17:22+00:00,export_orders,data/raw/2026-12-26/export/orders_export.csv,72,0,0,72,0,72,72,0
