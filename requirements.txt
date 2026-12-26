@@ -1,0 +1,8 @@
+requests>=2.32
+pandas>=2.2
+pyarrow>=15
+python-dotenv>=1.0
+faker>=30
+playwright>=1.55
+google-cloud-bigquery>=3.25
+db-dtypes>=1.2

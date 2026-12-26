@@ -1,0 +1,167 @@
+﻿python : 2026-12-26 19:16:53,797 INFO product Classic Cotton Tee
+At line:1 char:407
++ ... | Out-Null; python src\seed.py *> evidence\logs\seed_2026-12-26.log;  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-26 19:1...ssic Cotton Tee:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-26 19:16:54,804 INFO product Oversized Hoodie
+2026-12-26 19:16:55,783 INFO product Slim Fit Chinos
+2026-12-26 19:16:56,849 INFO product Denim Jacket
+2026-12-26 19:16:57,742 INFO product Linen Shirt
+2026-12-26 19:16:58,667 INFO product Running Shoes
+2026-12-26 19:16:59,593 INFO product Canvas Sneakers
+2026-12-26 19:17:00,612 INFO product Leather Sandals
+2026-12-26 19:17:01,533 INFO product Steel Water Bottle
+2026-12-26 19:17:02,471 INFO product Laptop Backpack
+2026-12-26 19:17:03,500 INFO product Canvas Tote Bag
+2026-12-26 19:17:04,421 INFO product Analog Watch
+2026-12-26 19:17:05,278 INFO product Sunglasses
+2026-12-26 19:17:06,272 INFO product Baseball Cap
+2026-12-26 19:17:07,331 INFO product Ceramic Coffee Mug
+2026-12-26 19:17:08,256 INFO product Scented Candle
+2026-12-26 19:17:09,270 INFO product Cotton Bedsheet Set
+2026-12-26 19:17:10,293 INFO product Desk Organizer
+2026-12-26 19:17:11,366 INFO product Yoga Mat
+2026-12-26 19:17:12,334 INFO product Resistance Bands Set
+2026-12-26 19:17:13,276 INFO customer isaac.bakshi.754@example.com
+2026-12-26 19:17:13,803 INFO customer rushil.saini.214@example.com
+2026-12-26 19:17:14,328 INFO customer jagrati.padmanabhan.125@example.com
+2026-12-26 19:17:14,830 INFO customer fariq.kaul.859@example.com
+2026-12-26 19:17:15,313 INFO customer turvi.raghavan.381@example.com
+2026-12-26 19:17:15,810 INFO customer luke.lanka.350@example.com
+2026-12-26 19:17:16,287 INFO customer nathaniel.sami.328@example.com
+2026-12-26 19:17:16,811 INFO customer radhika.dugar.242@example.com
+2026-12-26 19:17:17,321 INFO customer ekiya.suresh.854@example.com
+2026-12-26 19:17:17,793 INFO customer noah.lanka.204@example.com
+2026-12-26 19:17:18,299 INFO customer victor.kannan.792@example.com
+2026-12-26 19:17:18,803 INFO customer urvashi.kibe.858@example.com
+2026-12-26 19:17:19,324 INFO customer yuvraj.handa.658@example.com
+2026-12-26 19:17:19,807 INFO customer niharika.sunder.189@example.com
+2026-12-26 19:17:20,291 INFO customer chaman.kalla.704@example.com
+2026-12-26 19:17:20,791 INFO customer jagdish.koshy.532@example.com
+2026-12-26 19:17:21,354 INFO customer diya.bora.132@example.com
+2026-12-26 19:17:21,808 INFO customer raksha.mittal.130@example.com
+2026-12-26 19:17:22,293 INFO customer charan.chanda.195@example.com
+2026-12-26 19:17:22,861 INFO customer manthan.banik.323@example.com
+2026-12-26 19:17:23,350 INFO customer mohammed.khalsa.338@example.com
+2026-12-26 19:17:23,852 INFO customer inaya.mody.617@example.com
+2026-12-26 19:17:24,403 INFO customer alka.barad.716@example.com
+2026-12-26 19:17:24,928 INFO customer ronith.patla.127@example.com
+2026-12-26 19:17:25,462 INFO customer owen.mitra.674@example.com
+2026-12-26 19:17:26,017 INFO customer gautami.chander.303@example.com
+2026-12-26 19:17:26,521 INFO customer mugdha.kohli.833@example.com
+2026-12-26 19:17:27,013 INFO customer edhitha.savant.765@example.com
+2026-12-26 19:17:27,496 INFO customer gautami.nagarajan.818@example.com
+2026-12-26 19:17:27,975 INFO customer lopa.bahri.658@example.com
+2026-12-26 19:17:29,693 INFO order #1001 (1/100) 2026-11-29T07:28:28Z
+2026-12-26 19:17:30,581 INFO order #1002 (2/100) 2026-12-16T07:48:28Z
+2026-12-26 19:17:31,545 INFO order #1003 (3/100) 2026-12-03T13:16:28Z
+2026-12-26 19:17:32,703 INFO order #1004 (4/100) 2026-11-20T08:53:28Z
+2026-12-26 19:17:33,688 INFO order #1005 (5/100) 2026-11-13T07:49:28Z
+Traceback (most recent call last):
+  File "D:\Projects\shopify-bigquery-pipeline\src\seed.py", line 164, in <module>
+    seed_orders(variants, customers)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\shopify-bigquery-pipeline\src\seed.py", line 156, in seed_orders
+    o = create_order(variants, customers, currency, ts)
+  File "D:\Projects\shopify-bigquery-pipeline\src\seed.py", line 132, in create_order
+    res = _check(sc.gql(ORDER_CREATE, {
+        "order": {
+    ...<8 lines>...
+        "options": {"inventoryBehaviour": "BYPASS", "sendReceipt": False, "sendFulfillmentReceipt": False},
+    }), "orderCreate")
+  File "D:\Projects\shopify-bigquery-pipeline\src\seed.py", line 60, in _check
+    raise RuntimeError(f"{key}: {errs}")
+RuntimeError: orderCreate: [{'field': None, 'message': 'Too many attempts. Please try again later.'}]
+python : 2026-12-26 19:18:06,558 INFO order creation throttled by Shopify; waiting 65s
+At line:1 char:345
++ ... y-pipeline; python src\seed.py *>> evidence\logs\seed_2026-12-26.log; ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-26 19:1...fy; waiting 65s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-26 19:19:12,617 INFO order #1006 (6/100) 2026-11-15T05:01:06Z
+2026-12-26 19:19:13,474 INFO order #1007 (7/100) 2026-11-12T15:57:06Z
+2026-12-26 19:19:14,377 INFO order #1008 (8/100) 2026-12-12T07:32:06Z
+2026-12-26 19:19:15,321 INFO order #1009 (9/100) 2026-11-27T13:17:06Z
+2026-12-26 19:19:16,401 INFO order #1010 (10/100) 2026-12-04T08:09:06Z
+2026-12-26 19:19:17,007 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:20:23,015 INFO order #1011 (11/100) 2026-12-03T13:16:06Z
+2026-12-26 19:20:23,936 INFO order #1012 (12/100) 2026-11-20T08:53:06Z
+2026-12-26 19:20:24,883 INFO order #1013 (13/100) 2026-11-13T07:49:06Z
+2026-12-26 19:20:25,826 INFO order #1014 (14/100) 2026-12-01T08:29:06Z
+2026-12-26 19:20:26,828 INFO order #1015 (15/100) 2026-11-13T08:44:06Z
+2026-12-26 19:20:27,335 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:21:35,301 INFO order #1016 (16/100) 2026-11-26T10:17:06Z
+2026-12-26 19:21:36,496 INFO order #1017 (17/100) 2026-11-06T04:14:06Z
+2026-12-26 19:21:37,765 INFO order #1018 (18/100) 2026-11-19T15:20:06Z
+2026-12-26 19:21:39,070 INFO order #1019 (19/100) 2026-12-17T07:47:06Z
+2026-12-26 19:21:41,259 INFO order #1020 (20/100) 2026-11-18T10:23:06Z
+2026-12-26 19:21:42,200 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:22:48,102 INFO order #1021 (21/100) 2026-12-15T16:43:06Z
+2026-12-26 19:22:49,035 INFO order #1022 (22/100) 2026-11-26T12:16:06Z
+2026-12-26 19:22:49,969 INFO order #1023 (23/100) 2026-12-08T16:41:06Z
+2026-12-26 19:22:50,869 INFO order #1024 (24/100) 2026-11-09T15:16:06Z
+2026-12-26 19:22:51,749 INFO order #1025 (25/100) 2026-11-15T12:38:06Z
+2026-12-26 19:22:52,232 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:23:58,262 INFO order #1026 (26/100) 2026-11-06T12:58:06Z
+2026-12-26 19:23:59,232 INFO order #1027 (27/100) 2026-12-02T16:19:06Z
+2026-12-26 19:24:00,128 INFO order #1028 (28/100) 2026-12-20T15:31:06Z
+2026-12-26 19:24:02,268 INFO order #1029 (29/100) 2026-11-22T13:27:06Z
+2026-12-26 19:24:03,304 INFO order #1030 (30/100) 2026-11-22T11:07:06Z
+2026-12-26 19:24:04,110 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:25:12,401 INFO order #1031 (31/100) 2026-12-11T13:14:06Z
+2026-12-26 19:25:14,182 INFO order #1032 (32/100) 2026-12-04T05:32:06Z
+2026-12-26 19:25:15,211 INFO order #1033 (33/100) 2026-11-19T13:30:06Z
+2026-12-26 19:25:16,127 INFO order #1034 (34/100) 2026-12-19T14:27:06Z
+2026-12-26 19:25:17,083 INFO order #1035 (35/100) 2026-11-14T05:03:06Z
+2026-12-26 19:25:18,055 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:26:23,966 INFO order #1036 (36/100) 2026-12-13T12:28:06Z
+2026-12-26 19:26:24,921 INFO order #1037 (37/100) 2026-12-21T11:51:06Z
+2026-12-26 19:26:26,020 INFO order #1038 (38/100) 2026-11-21T04:05:06Z
+2026-12-26 19:26:26,976 INFO order #1039 (39/100) 2026-11-30T04:10:06Z
+2026-12-26 19:26:27,988 INFO order #1040 (40/100) 2026-11-20T14:45:06Z
+2026-12-26 19:26:28,409 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:27:34,661 INFO order #1041 (41/100) 2026-11-18T15:34:06Z
+2026-12-26 19:27:36,076 INFO order #1042 (42/100) 2026-11-23T12:10:06Z
+2026-12-26 19:27:37,038 INFO order #1043 (43/100) 2026-12-21T14:55:06Z
+2026-12-26 19:27:38,616 INFO order #1044 (44/100) 2026-11-17T04:39:06Z
+2026-12-26 19:27:39,799 INFO order #1045 (45/100) 2026-11-13T15:20:06Z
+2026-12-26 19:27:40,289 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:28:46,160 INFO order #1046 (46/100) 2026-11-07T05:00:06Z
+2026-12-26 19:28:47,311 INFO order #1047 (47/100) 2026-12-21T07:23:06Z
+2026-12-26 19:28:48,277 INFO order #1048 (48/100) 2026-11-16T16:41:06Z
+2026-12-26 19:28:50,661 INFO order #1049 (49/100) 2026-12-17T08:07:06Z
+2026-12-26 19:28:52,751 INFO order #1050 (50/100) 2026-12-04T07:43:06Z
+2026-12-26 19:28:53,690 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:30:53,189 INFO order #1051 (51/100) 2026-11-01T04:05:06Z
+2026-12-26 19:30:54,098 INFO order #1052 (52/100) 2026-12-09T06:47:06Z
+2026-12-26 19:30:55,385 INFO order #1053 (53/100) 2026-11-11T06:34:06Z
+2026-12-26 19:30:56,387 INFO order #1054 (54/100) 2026-12-17T04:19:06Z
+2026-12-26 19:30:57,366 INFO order #1055 (55/100) 2026-11-20T10:39:06Z
+2026-12-26 19:30:57,779 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:32:03,715 INFO order #1056 (56/100) 2026-12-04T16:59:06Z
+2026-12-26 19:32:04,746 INFO order #1057 (57/100) 2026-12-01T04:54:06Z
+2026-12-26 19:32:05,769 INFO order #1058 (58/100) 2026-11-03T16:55:06Z
+2026-12-26 19:32:06,733 INFO order #1059 (59/100) 2026-12-08T05:49:06Z
+2026-12-26 19:32:09,982 INFO order #1060 (60/100) 2026-12-09T06:37:06Z
+2026-12-26 19:32:10,594 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:33:16,821 INFO order #1061 (61/100) 2026-12-03T15:50:06Z
+2026-12-26 19:33:18,208 INFO order #1062 (62/100) 2026-12-09T04:45:06Z
+2026-12-26 19:33:19,130 INFO order #1063 (63/100) 2026-11-08T15:42:06Z
+2026-12-26 19:33:19,956 INFO order #1064 (64/100) 2026-11-13T05:46:06Z
+2026-12-26 19:33:20,827 INFO order #1065 (65/100) 2026-11-11T08:35:06Z
+2026-12-26 19:33:21,271 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:34:27,177 INFO order #1066 (66/100) 2026-12-14T13:36:06Z
+2026-12-26 19:34:28,106 INFO order #1067 (67/100) 2026-12-12T10:50:06Z
+2026-12-26 19:34:29,574 INFO order #1068 (68/100) 2026-11-25T16:57:06Z
+2026-12-26 19:34:30,655 INFO order #1069 (69/100) 2026-12-04T05:52:06Z
+2026-12-26 19:34:32,006 INFO order #1070 (70/100) 2026-12-13T06:01:06Z
+2026-12-26 19:34:32,708 INFO order creation throttled by Shopify; waiting 65s
+2026-12-26 19:35:40,291 INFO order #1071 (71/100) 2026-11-11T10:31:06Z
+2026-12-26 19:35:41,329 INFO order #1072 (72/100) 2026-11-06T05:49:06Z
+2026-12-26 19:35:42,761 INFO order #1073 (73/100) 2026-11-20T07:58:06Z
+2026-12-26 19:35:44,087 INFO order #1074 (74/100) 2026-11-20T13:20:06Z
+2026-12-26 19:35:45,060 INFO order #1075 (75/100) 2026-11-27T06:47:06Z
+2026-12-26 19:35:45,496 INFO order creation throttled by Shopify; waiting 65s

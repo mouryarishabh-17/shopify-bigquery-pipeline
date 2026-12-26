@@ -1,0 +1,12 @@
+# secrets
+.env
+secrets/
+*.json.key
+*service-account*.json
+# browser session (Shopify admin login cookies)
+.browser_profile/
+# working data (evidence/ holds the committed copy of the daily CSVs)
+data/
+__pycache__/
+*.pyc
+.venv/
