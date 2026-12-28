@@ -37,7 +37,7 @@ Re-running a day that has already loaded gives 0 new and 0 updated rows.
 
 ## AI tools used
 
-**Claude (Claude Code, with its Chrome extension)** was my main tool, and it wrote most of the code and SQL. I set the direction, made the decisions, handled every login, passkey and approval myself, and reviewed and ran each step. It also did browser setup steps under my supervision. Commits carry a Claude co-author line. I can walk through and explain any part of the code.
+**Claude (Claude Code, with its Chrome extension)** was my main tool, and it wrote most of the code and SQL. I set the direction, made the decisions, handled every login, passkey and approval myself, and reviewed and ran each step. It also did browser setup steps under my supervision. I can walk through and explain any part of the code.
 
 ## Time spent
 
