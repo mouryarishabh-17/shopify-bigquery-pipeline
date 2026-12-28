@@ -39,7 +39,7 @@ Shopify dev store ──► api_pull.py (GraphQL) ──┐
 
 The BigQuery **sandbox does not allow DML**. I tested `MERGE`, and BigQuery returned *"DML queries are not allowed in the free tier"*. So the loader does an upsert using only load jobs and DDL:
 
-1. Each row gets a business key `_key` (e.g. `order_id`; for the export file `Id + Lineitem name + Lineitem sku`) and a `_row_hash` of its content. Volatile columns such as `_pulled_at` are excluded.
+1. Each row gets a business key `_key` (e.g. `order_id`; for the export file `Name + Lineitem name + Lineitem sku`, because the export fills `Id` only on each order's first row) and a `_row_hash` of its content. Volatile columns such as `_pulled_at` are excluded.
 2. Duplicate keys inside the day's file are dropped and counted as `skipped_in_file_dupes`.
 3. The file goes into a staging table (load job, `WRITE_TRUNCATE`).
 4. Counts are computed against the target: **new** (key not in target), **updated** (key exists, hash changed), **skipped_unchanged** (key exists, same hash).
@@ -71,7 +71,7 @@ Built on one BigQuery view, `shopify_model.dash_order_lines` (line-item grain), 
 | Top 10 products | revenue by product |
 | New vs returning | share of orders from a customer's first order (New) vs later orders (Returning), plus orders per ISO week split the same way |
 
-A PDF export is in `dashboard/`. Data freshness is set to 1 hour, so the daily load shows up the same day.
+A PDF export is in `dashboard/`. Build notes (approach, challenges, AI tools, time) are in [NOTES.md](NOTES.md). Data freshness is set to 1 hour, so the daily load shows up the same day.
 
 ## Running it
 
