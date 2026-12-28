@@ -81,7 +81,7 @@ playwright install chrome          # if Chrome isn't installed
 cp .env.example .env               # fill in Shopify app + GCP project
 python src/seed.py                 # once
 python src/export_playwright.py --login   # once: log in to Shopify admin in the opened window
-python src/run_daily.py            # daily (Windows Task Scheduler runs run_daily.bat)
+python src/run_daily.py            # daily (Windows Task Scheduler runs run_daily.bat, which also commits and pushes evidence/)
 ```
 
 **Secrets:** `.env`, the service-account key (`secrets/`) and the browser session (`.browser_profile/`) are gitignored. Shopify auth uses the Dev Dashboard **client-credentials grant** (short-lived token), so no long-lived token is stored.
