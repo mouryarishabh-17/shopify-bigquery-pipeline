@@ -33,6 +33,7 @@ CREATE OR REPLACE VIEW `{project}.{model}.dash_order_lines` AS
 SELECT
   l.order_id,
   l.order_date,
+  DATE_TRUNC(l.order_date, WEEK(MONDAY)) AS week_start,
   l.customer_id,
   l.customer_type,
   l.product_title,
