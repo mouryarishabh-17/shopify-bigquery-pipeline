@@ -1,0 +1,177 @@
+2027-01-01 13:00:10,415 INFO [run_daily] === pipeline run 2027-01-01 ===
+2027-01-01 13:00:47,184 ERROR [run_daily] step activity failed: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+Traceback (most recent call last):
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 904, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 1106, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 904, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<14 lines>...
+        assert_fingerprint=self.assert_fingerprint,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 1106, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+        sock=sock,
+    ...<8 lines>...
+        tls_in_tls=tls_in_tls,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sock=sock,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        session=session
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1076, in _create
+    self.do_handshake()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Projects\shopify-bigquery-pipeline\src\run_daily.py", line 74, in step
+    return fn()
+  File "D:\Projects\shopify-bigquery-pipeline\src\add_daily_orders.py", line 23, in run
+    variants, customers, currency = existing_variants(), existing_customers(), shop_currency()
+                                                         ~~~~~~~~~~~~~~~~~~^^
+  File "D:\Projects\shopify-bigquery-pipeline\src\seed.py", line 83, in existing_customers
+    return [c["id"] for c in sc.paginate(q, "customers")]
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Projects\shopify-bigquery-pipeline\src\shopify_client.py", line 72, in paginate
+    data = gql(query, {**(variables or {}), "cursor": cursor})
+  File "D:\Projects\shopify-bigquery-pipeline\src\shopify_client.py", line 42, in gql
+    r = requests.post(
+        url,
+    ...<2 lines>...
+        timeout=60,
+    )
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\Rishabh Mourya\AppData\Local\Programs\Python\Python313\Lib\site-packages\requests\adapters.py", line 682, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+2027-01-01 13:01:05,686 INFO [api_pull] api pull -> D:\Projects\shopify-bigquery-pipeline\data\raw\2027-01-01\api {'orders': 131, 'order_line_items': 193, 'customers': 36, 'products': 20}
+2027-01-01 13:02:06,606 INFO [export] export saved -> D:\Projects\shopify-bigquery-pipeline\data\raw\2027-01-01\export\orders_export.csv
+2027-01-01 13:02:36,369 INFO [load_bq] orders: {'run_date': '2027-01-01', 'run_ts_utc': '2027-01-01T07:32:36+00:00', 'table_name': 'orders', 'source_file': 'data/raw/2027-01-01/api/orders.csv', 'rows_in_file': 131, 'new_rows': 0, 'updated_rows': 0, 'skipped_unchanged': 131, 'skipped_in_file_dupes': 0, 'target_rows_after': 131, 'target_distinct_keys': 131, 'duplicate_keys': 0}
+2027-01-01 13:02:48,571 INFO [load_bq] order_line_items: {'run_date': '2027-01-01', 'run_ts_utc': '2027-01-01T07:32:48+00:00', 'table_name': 'order_line_items', 'source_file': 'data/raw/2027-01-01/api/order_line_items.csv', 'rows_in_file': 193, 'new_rows': 0, 'updated_rows': 0, 'skipped_unchanged': 193, 'skipped_in_file_dupes': 0, 'target_rows_after': 193, 'target_distinct_keys': 193, 'duplicate_keys': 0}
+2027-01-01 13:03:11,166 INFO [load_bq] customers: {'run_date': '2027-01-01', 'run_ts_utc': '2027-01-01T07:33:11+00:00', 'table_name': 'customers', 'source_file': 'data/raw/2027-01-01/api/customers.csv', 'rows_in_file': 36, 'new_rows': 0, 'updated_rows': 0, 'skipped_unchanged': 36, 'skipped_in_file_dupes': 0, 'target_rows_after': 36, 'target_distinct_keys': 36, 'duplicate_keys': 0}
+2027-01-01 13:03:25,690 INFO [load_bq] products: {'run_date': '2027-01-01', 'run_ts_utc': '2027-01-01T07:33:25+00:00', 'table_name': 'products', 'source_file': 'data/raw/2027-01-01/api/products.csv', 'rows_in_file': 20, 'new_rows': 0, 'updated_rows': 0, 'skipped_unchanged': 20, 'skipped_in_file_dupes': 0, 'target_rows_after': 20, 'target_distinct_keys': 20, 'duplicate_keys': 0}
+2027-01-01 13:03:48,678 INFO [load_bq] export_orders: {'run_date': '2027-01-01', 'run_ts_utc': '2027-01-01T07:33:48+00:00', 'table_name': 'export_orders', 'source_file': 'data/raw/2027-01-01/export/orders_export.csv', 'rows_in_file': 71, 'new_rows': 0, 'updated_rows': 0, 'skipped_unchanged': 71, 'skipped_in_file_dupes': 0, 'target_rows_after': 109, 'target_distinct_keys': 109, 'duplicate_keys': 0}
+2027-01-01 13:04:13,087 INFO [models] built 01_staging.sql
+2027-01-01 13:04:28,109 INFO [models] built 02_model.sql
+2027-01-01 13:04:41,696 INFO [models] built 03_marts.sql
+2027-01-01 13:04:50,932 INFO [checks] 
+  run_date        table_name  row_count  distinct_keys  duplicate_keys
+2027-01-01            orders        131            131               0
+2027-01-01  order_line_items        193            193               0
+2027-01-01         customers         36             36               0
+2027-01-01          products         20             20               0
+2027-01-01     export_orders        109            109               0
+2027-01-01 orphan_line_items          0           <NA>            <NA>
+2027-01-01 13:04:50,932 INFO [run_daily] === finished 2027-01-01; failed steps: ['activity'] ===

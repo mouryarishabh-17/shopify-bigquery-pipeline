@@ -34,3 +34,8 @@ run_date,run_ts_utc,table_name,source_file,rows_in_file,new_rows,updated_rows,sk
 2026-12-31,2026-12-31T07:31:56+00:00,customers,data/raw/2026-12-31/api/customers.csv,36,1,2,33,0,36,36,0
 2026-12-31,2026-12-31T07:32:07+00:00,products,data/raw/2026-12-31/api/products.csv,20,0,0,20,0,20,20,0
 2026-12-31,2026-12-31T07:32:19+00:00,export_orders,data/raw/2026-12-31/export/orders_export.csv,71,3,2,66,0,109,109,0
+2027-01-01,2027-01-01T07:32:36+00:00,orders,data/raw/2027-01-01/api/orders.csv,131,0,0,131,0,131,131,0
+2027-01-01,2027-01-01T07:32:48+00:00,order_line_items,data/raw/2027-01-01/api/order_line_items.csv,193,0,0,193,0,193,193,0
+2027-01-01,2027-01-01T07:33:11+00:00,customers,data/raw/2027-01-01/api/customers.csv,36,0,0,36,0,36,36,0
+2027-01-01,2027-01-01T07:33:25+00:00,products,data/raw/2027-01-01/api/products.csv,20,0,0,20,0,20,20,0
+2027-01-01,2027-01-01T07:33:48+00:00,export_orders,data/raw/2027-01-01/export/orders_export.csv,71,0,0,71,0,109,109,0

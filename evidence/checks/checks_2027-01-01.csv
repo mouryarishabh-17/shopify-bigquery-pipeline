@@ -1,0 +1,7 @@
+run_date,table_name,row_count,distinct_keys,duplicate_keys
+2027-01-01,orders,131,131,0
+2027-01-01,order_line_items,193,193,0
+2027-01-01,customers,36,36,0
+2027-01-01,products,20,20,0
+2027-01-01,export_orders,109,109,0
+2027-01-01,orphan_line_items,0,,
